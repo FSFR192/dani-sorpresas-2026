@@ -2,7 +2,7 @@
 // Fila 1 de la hoja: t | nombre | mensaje | visible
 function doPost(e) {
   var d = JSON.parse(e.postData.contents);
-  var n = String(d.nombre || '').trim().slice(0, 40), m = String(d.mensaje || '').trim().slice(0, 600);
+  var n = String(d.nombre || '').trim().slice(0, 40), m = String(d.mensaje || '').trim().slice(0, 1000);
   if (n && m) SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].appendRow([Date.now(), n, m, 'si']);
   return ContentService.createTextOutput('ok');
 }
