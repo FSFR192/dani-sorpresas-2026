@@ -245,7 +245,8 @@ body.gated>*:not(#gate):not(#sky){display:none!important}
 .songs a:hover,.songs a:focus-visible,.songs a.cur{background:var(--glass);outline:none}
 .songs .pl{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--rosa),#8b3fe0);font-size:15px}
 .songs b{display:block;font-weight:600}.songs small{color:var(--lila);font-size:14px}
-.songs .sp{margin-left:auto;font-size:13px;color:#1ed760;white-space:nowrap}
+.songs .sp{margin-left:auto;font-size:13px;color:var(--lila);white-space:nowrap}
+#player{display:none;margin-top:16px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#000}#player.on{display:block}#player iframe{width:100%;height:100%;border:0}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
 @media(max-width:780px){.mus .wrap{grid-template-columns:1fr}.vinyl{width:min(70vw,300px)}}
 </style>
@@ -254,8 +255,9 @@ body.gated>*:not(#gate):not(#sky){display:none!important}
     <div class="rv"><div class="vinyl" id="vinyl"><div class="lab" id="lab">Nuestras canciones</div></div></div>
     <div class="rv">
       <h2>La banda sonora de tu día</h2>
-      <p class="lead">Tus favoritas, las que nos sabemos de memoria. Toca una y suena en Spotify.</p>
+      <p class="lead">Tus favoritas, las que nos sabemos de memoria. Toca una y suena aquí mismo.</p>
       <ol class="songs" id="songs"></ol>
+      <div id="player"></div>
     </div>
   </div>
 </section>
@@ -432,9 +434,11 @@ $('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c
 $('all').onclick=()=>{const cs=[...document.querySelectorAll('.card')],open=cs.some(c=>!c.classList.contains('on'));cs.forEach((c,i)=>setTimeout(()=>c.classList.toggle('on',open),i*70));$('all').textContent=open?'Ocultar todas':'Mostrar todas'};
 
 /* canciones */
-const songs=[["Te quiero comer la boca","La Mosca Tsé-Tsé"],["Ojos marrones","Lasso"],["Mi niña bonita","Chino & Nacho"],["Todos tenemos un amor","La Mosca Tsé-Tsé"],["Igual que ayer","Enanitos Verdes"],["Te quiero tanto","Vilma Palma e Vampiros"],["El tiempo","Afrodisiaco"]];
-$('songs').innerHTML=songs.map(([t,a],i)=>'<li><a data-i="'+i+'" href="https://open.spotify.com/search/'+encodeURIComponent(t+' '+a)+'" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>'+t+'</b><small>'+a+'</small></span><span class="sp">Spotify</span></a></li>').join('');
-$('songs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;document.querySelectorAll('.songs a').forEach(x=>x.classList.remove('cur'));a.classList.add('cur');$('lab').textContent=songs[a.dataset.i][0];$('vinyl').classList.add('play')});
+const songs=[["Te quiero comer la boca","La Mosca Tsé-Tsé","qvF7L1NmC3c"],["Ojos marrones","Lasso","2BabCBQysrU"],["Mi niña bonita","Chino & Nacho","Oe1fRwgGu5E"],["Todos tenemos un amor","La Mosca Tsé-Tsé","w6Bz1eq0RSQ"],["Igual que ayer","Enanitos Verdes","GiUzAFF2eVU"],["Te quiero tanto","Vilma Palma e Vampiros","qeFowvTWY00"],["El tiempo","Afrodisiaco","WTf0f4hiVa0"]];
+$('songs').innerHTML=songs.map(([t,a,id],i)=>'<li><a data-i="'+i+'" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>'+t+'</b><small>'+a+'</small></span><span class="sp">escuchar</span></a></li>').join('');
+$('songs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelectorAll('.songs a').forEach(x=>x.classList.remove('cur'));a.classList.add('cur');
+  const s=songs[a.dataset.i];$('lab').textContent=s[0];$('vinyl').classList.add('play');
+  const box=$('player');box.classList.add('on');box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s[2]+'?autoplay=1&rel=0&playsinline=1" title="'+s[0]+' - '+s[1]+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'});
 
 /* velas */
 let v='';const cols=['#fff6b0','#ffd0e0','#c9a7ff'];
