@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un deseo para Daniela</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=DM+Sans:wght@400;600&display=swap">
+<style>
+:root{--lila:#c9a7ff;--rosa:#ff5c9a;--oro:#ffd27a;--muted:#cdb9e6;--line:rgba(201,167,255,.25)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#f7efff;font:17px/1.6 "DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3a1260,#14061f 70%) fixed}
+.card{width:100%;max-width:520px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:28px;padding:clamp(26px,6vw,44px);box-shadow:0 40px 90px rgba(0,0,0,.5);text-align:center}
+.pre{color:var(--lila);letter-spacing:.25em;text-transform:uppercase;font-size:12px;margin:0}
+h1{font:400 clamp(48px,12vw,72px)/1.05 "Great Vibes",cursive;margin:4px 0 8px;background:linear-gradient(120deg,#fff,var(--lila),var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .1em}
+p.l{color:var(--muted);margin:0 0 22px}
+label{display:block;text-align:left;font-weight:600;font-size:14px;color:var(--lila);margin:14px 0 6px}
+input,textarea{width:100%;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:17px "DM Sans",sans-serif;padding:14px 16px}
+textarea{min-height:150px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.cnt{text-align:right;font-size:13px;color:var(--muted)}
+button{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:999px;font:600 17px "DM Sans",sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--rosa),#9b3fe8);box-shadow:0 10px 30px rgba(255,92,154,.35)}
+button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+#err{color:var(--rosa);min-height:1.4em;margin:10px 0 0;font-size:15px}
+.ok{display:none}.ok .big{font:400 54px/1.1 "Great Vibes",cursive;color:var(--oro)}
+.demo{background:rgba(255,210,122,.15);border:1px solid var(--oro);color:var(--oro);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:16px;display:none}
+</style></head><body>
+<main class="card">
+ <div class="demo" id="demo">Modo prueba: el mensaje solo se guarda en este navegador.</div>
+ <form id="f">
+  <p class="pre">Cumpleaños número 19</p>
+  <h1>Para Daniela</h1>
+  <p class="l">Escríbele unas palabras bonitas. Ella las leerá el día de su cumpleaños 💜</p>
+  <label for="n">Tu nombre</label>
+  <input id="n" maxlength="40" required autocomplete="name" placeholder="¿Quién eres?">
+  <label for="m">Tu mensaje</label>
+  <textarea id="m" maxlength="600" required placeholder="Feliz cumpleaños Dani, te deseo…"></textarea>
+  <div class="cnt"><span id="c">0</span>/600</div>
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button id="b" type="submit">Enviar mi deseo 🎁</button>
+  <p id="err" role="alert"></p>
+ </form>
+ <div class="ok" id="ok"><div class="big">¡Gracias!</div><p class="l">Tu mensaje quedó guardado y Daniela lo leerá en su día. Qué lindo detalle 💜</p></div>
+</main>
+<script src="../deseos-config.js"></script>
+<script>
+const $=i=>document.getElementById(i),C=window.DESEOS||{},LIVE=!!C.url;
+if(!LIVE)$('demo').style.display='block';
+$('m').addEventListener('input',()=>$('c').textContent=$('m').value.length);
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+ if($('hp').value)return;
+ const last=+localStorage.getItem('dd_last')||0;
+ if(Date.now()-last<20000){$('err').textContent='Espera unos segundos antes de enviar otro.';return}
+ const nombre=$('n').value.trim().slice(0,40),mensaje=$('m').value.trim().slice(0,600);
+ if(!nombre||!mensaje)return;
+ $('b').disabled=true;$('err').textContent='';
+ try{
+  if(LIVE){
+   await fetch(C.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({nombre,mensaje})})
+  }else{
+   const a=JSON.parse(localStorage.getItem('dd_demo')||'[]');a.push({nombre,mensaje,t:Date.now()});localStorage.setItem('dd_demo',JSON.stringify(a))
+  }
+  localStorage.setItem('dd_last',Date.now());$('f').style.display='none';$('ok').style.display='block'
+ }catch(x){$('err').textContent='No se pudo enviar. Revisa tu internet e inténtalo otra vez.';$('b').disabled=false}
+});
+</script></body></html>
