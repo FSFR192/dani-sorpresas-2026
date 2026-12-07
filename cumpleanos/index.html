@@ -137,10 +137,13 @@ body.gated>*:not(#gate):not(#sky){display:none!important}
 .pol{position:absolute;background:#fff;padding:12px 12px 50px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);width:62%;animation:fl 6s ease-in-out infinite}
 .pol img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .pol span{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 26px "Great Vibes",cursive;color:#3a1260}
-.p1{left:0;top:8%;transform:rotate(-9deg);animation-delay:-2s}.p3{right:0;top:4%;transform:rotate(8deg);animation-delay:-4s}.p2{left:19%;top:0;z-index:2;transform:rotate(-1deg)}
+.pol{cursor:pointer;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s,transform .7s cubic-bezier(.3,1.2,.4,1);-webkit-tap-highlight-color:transparent}.pol:focus-visible{outline:3px solid var(--oro);outline-offset:4px}.pol:not(.p2):hover{filter:brightness(1.06)}
+.p1{left:0;top:8%;transform:rotate(-9deg)}.p3{left:38%;top:4%;transform:rotate(8deg)}.p2{left:19%;top:0;z-index:2;transform:rotate(-1deg)}
+.pol:nth-child(1){animation-delay:-2s}.pol:nth-child(3){animation-delay:-4s}
+.fanhint{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:13px;color:var(--lila)}
 @keyframes fl{50%{translate:0 -10px}}
 .scroll{position:absolute;left:50%;bottom:24px;translate:-50% 0;color:var(--muted);font-size:14px;text-align:center;animation:bob 2s infinite}
-@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.fan{height:min(110vw,470px)}.pol{width:54%}.p1{left:3%}.p3{right:3%}}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.fan{height:min(110vw,470px)}.pol{width:54%}.p1{left:3%}.p2{left:23%}.p3{left:43%}}
 </style>
 <header class="band hero" id="top">
   <div class="wrap">
@@ -156,9 +159,10 @@ body.gated>*:not(#gate):not(#sky){display:none!important}
       <div class="today" id="today">¡Hoy es tu día!</div>
     </div>
     <div class="fan rv">
-      <figure class="pol p1" style="margin:0"><img src="img/vestido.jpg" alt="Daniela con vestido rojo"><span>reina</span></figure>
-      <figure class="pol p3" style="margin:0"><img src="img/suave.jpg" alt="Daniela sonriendo"><span>preciosa</span></figure>
-      <figure class="pol p2" style="margin:0"><img src="img/hero.jpg" alt="Daniela con gorrito de cumpleaños"><span>la cumpleañera</span></figure>
+      <figure class="pol p1" style="margin:0" tabindex="0" role="button" aria-label="Ver esta foto al frente"><img src="img/vestido.jpg" alt="Daniela con vestido rojo"><span>reina</span></figure>
+      <figure class="pol p3" style="margin:0" tabindex="0" role="button" aria-label="Ver esta foto al frente"><img src="img/suave.jpg" alt="Daniela sonriendo"><span>preciosa</span></figure>
+      <figure class="pol p2" style="margin:0" tabindex="0" role="button" aria-label="Foto al frente"><img src="img/hero.jpg" alt="Daniela con gorrito de cumpleaños"><span>la cumpleañera</span></figure>
+      <div class="fanhint">toca las fotos 👆</div>
     </div>
   </div>
   <div class="scroll">desliza ↓</div>
@@ -440,6 +444,11 @@ $('velas').innerHTML=v;
 $('soplar').onclick=()=>{const c=$('cake');if(c.classList.contains('off')){c.classList.remove('off');$('wish').style.display='none';$('soplar').textContent='Soplar las velas 🎂';return}
   c.classList.add('off');$('wish').style.display='block';$('soplar').textContent='Encender otra vez';confetti(280)};
 
+/* abanico de polaroids: tocar una la pone al frente */
+{const ps=[...document.querySelectorAll('.fan .pol')];
+ const traer=f=>{const c=ps.find(x=>x.classList.contains('p2'));if(!c||f===c)return;
+  const pos=['p1','p2','p3'].find(k=>f.classList.contains(k));f.classList.replace(pos,'p2');c.classList.replace('p2',pos)};
+ ps.forEach(f=>{f.addEventListener('click',()=>traer(f));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();traer(f)}})})}
 /* aparecer al bajar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('paper'))setTimeout(type,500);io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
