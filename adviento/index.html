@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro Adviento · Para Daniela 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: cálido, navideño, romántico y lleno de fe — 24 sorpresas de él para Daniela rumbo a Navidad
+   IDEA: una noche de diciembre estrellada y nevada: 24 ventanitas con candado por fecha que guardan fotos, canciones, vales, fe y cartas
+   PICTURE: cielo morado nocturno con nieve dorada y un árbol de luces junto a las 24 puertas de Adviento
+   COLOUR and TYPE: noche ciruela (#110722), pino nocturno (#173a32), lila (#c9a7ff), rosa (#ff5c9a), oro cálido (#ffd27a); Great Vibes + Playfair Display + DM Sans
+   LAYOUT: hero navideño + cuenta regresiva -> barra de progreso y filtros -> grilla de 24 días -> sección árbol/fe -> modal sorpresa */
+:root{
+  color-scheme:dark;
+  --bg:#100721;
+  --bg2:#1b0d34;
+  --pine:#163832;
+  --ink:#f7efff;
+  --muted:#cdb9e6;
+  --lila:#c9a7ff;
+  --rosa:#ff5c9a;
+  --oro:#ffd27a;
+  --glass:rgba(255,255,255,.07);
+  --glass2:rgba(255,255,255,.12);
+  --line:rgba(201,167,255,.24);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,210,122,.12),transparent 46%),
+    radial-gradient(ellipse at 85% 12%,rgba(255,92,154,.14),transparent 48%),
+    radial-gradient(ellipse at 50% 60%,rgba(22,56,50,.35),transparent 65%),
+    var(--bg);
+}
+h1,h2,h3{margin:0}
+h2{font:600 clamp(30px,5vw,50px)/1.1 "Playfair Display",Georgia,serif;text-wrap:balance}
+img{display:block;max-width:100%}
+button{
+  font:600 15px "DM Sans",sans-serif;min-height:46px;padding:0 24px;border-radius:999px;border:0;
+  cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--rosa),#9b3fe8);
+  box-shadow:0 10px 28px rgba(255,92,154,.32);transition:transform .2s,box-shadow .2s
+}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,92,154,.46)}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px);position:relative;z-index:2}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:0}#fx{z-index:80}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== HERO NAVIDEÑO ===== */
+.hero{padding:clamp(46px,8vw,92px) 0 clamp(30px,5vw,54px);text-align:center;position:relative;z-index:2}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);color:var(--oro);
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px
+}
+.hero .script{
+  font:400 clamp(62px,13vw,134px)/.92 "Great Vibes",cursive;
+  background:linear-gradient(120deg,#fff 15%,var(--oro) 50%,var(--rosa) 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .1em .14em
+}
+.hero .sub{color:var(--muted);max-width:38em;margin:4px auto 26px;font-size:clamp(16px,2.2vw,19px)}
+.hero .sub strong{color:var(--oro);font-weight:600}
+
+/* cuenta regresiva a Navidad */
+.xcount{display:flex;justify-content:center;gap:clamp(8px,2vw,14px);flex-wrap:wrap;margin:0 auto 14px}
+.xcount div{
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);
+  border-radius:20px;padding:12px 10px;min-width:clamp(70px,18vw,96px);
+  box-shadow:0 16px 40px rgba(0,0,0,.35)
+}
+.xcount b{display:block;font:600 clamp(28px,5vw,42px)/1.05 "Playfair Display",serif;font-variant-numeric:tabular-nums;color:#fff}
+.xcount small{font-size:12px;color:var(--oro);letter-spacing:.08em;text-transform:uppercase}
+.xmsg{color:var(--lila);font-size:15px;margin:0 0 28px}
+
+/* luces de colores arriba */
+.lights{display:flex;justify-content:center;gap:clamp(14px,3.2vw,32px);margin:0 auto 24px;overflow:hidden;padding:4px 0}
+.lights span{
+  width:11px;height:15px;border-radius:50% 50% 45% 45%;position:relative;
+  animation:glow 2.2s ease-in-out infinite alternate
+}
+.lights span::before{content:"";position:absolute;top:-5px;left:3px;width:5px;height:5px;background:#3a2a55;border-radius:2px}
+.lights span:nth-child(3n+1){background:var(--oro);box-shadow:0 0 14px var(--oro)}
+.lights span:nth-child(3n+2){background:var(--rosa);box-shadow:0 0 14px var(--rosa);animation-delay:.7s}
+.lights span:nth-child(3n){background:var(--lila);box-shadow:0 0 14px var(--lila);animation-delay:1.4s}
+@keyframes glow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+
+/* barra de progreso y filtros */
+.dash{
+  max-width:860px;margin:0 auto;background:var(--glass);border:1px solid var(--line);
+  border-radius:24px;padding:20px 22px;backdrop-filter:blur(10px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dash-top b{font:600 18px "Playfair Display",serif;color:var(--oro)}
+.dash-top span{font-size:14px;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--rosa),var(--lila),var(--oro));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.filters button{
+  min-height:38px;padding:0 16px;font-size:14px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);box-shadow:none;color:var(--muted)
+}
+.filters button.on,.filters button:hover{
+  background:linear-gradient(135deg,var(--rosa),#9b3fe8);color:#fff;border-color:transparent
+}
+#lockmsg{min-height:1.5em;margin:14px 0 0;font-size:15px;color:var(--rosa);font-weight:500}
+
+/* ===== GRILLA DE 24 VENTANITAS ===== */
+.cal{padding:18px 0 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr));gap:16px}
+.door{
+  position:relative;border-radius:24px;padding:20px 16px 18px;text-align:left;min-height:184px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid var(--line);background:linear-gradient(155deg,rgba(46,18,86,.85),rgba(23,11,46,.92));
+  box-shadow:0 18px 42px rgba(0,0,0,.4);cursor:pointer;color:var(--ink);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;
+  overflow:hidden
+}
+.door::before{
+  content:"";position:absolute;inset:8px;border:1px dashed rgba(255,210,122,.18);
+  border-radius:16px;pointer-events:none
+}
+.door:hover{transform:translateY(-4px);border-color:rgba(255,210,122,.5);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.door .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%}
+.door .num{font:400 50px/.85 "Great Vibes",cursive;color:var(--oro);text-shadow:0 4px 16px rgba(255,210,122,.28)}
+.door .ico{font-size:26px;line-height:1}
+.door .ttl{font:600 16px/1.25 "Playfair Display",serif;margin:8px 0 4px}
+.door .tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lila)}
+
+/* estados de puerta */
+.door.ready{
+  background:linear-gradient(145deg,rgba(255,92,154,.22),rgba(112,42,190,.42));
+  border-color:rgba(255,210,122,.65);
+  box-shadow:0 16px 40px rgba(255,92,154,.22);
+  animation:pulseDoor 2.8s ease-in-out infinite
+}
+@keyframes pulseDoor{50%{box-shadow:0 18px 48px rgba(255,210,122,.32)}}
+.door.ready .tag{color:var(--oro);font-weight:600}
+.door.open{
+  background:linear-gradient(155deg,rgba(22,56,50,.55),rgba(34,16,66,.82));
+  border-color:rgba(201,167,255,.35)
+}
+.door.open .tag{color:#9ef0c8}
+.door.locked{
+  background:linear-gradient(155deg,rgba(24,12,44,.75),rgba(14,7,26,.9));
+  opacity:.82
+}
+.door.locked .num{color:rgba(201,167,255,.55)}
+.door.locked .tag{color:var(--muted)}
+.door.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Día 24 destacado */
+.door.d24{
+  grid-column:span 2;
+  background:linear-gradient(135deg,rgba(255,210,122,.18),rgba(255,92,154,.22),rgba(90,31,154,.6));
+  border-color:rgba(255,210,122,.55)
+}
+@media(max-width:540px){.door.d24{grid-column:span 1}}
+.door.hide{display:none}
+
+/* ===== SECCIÓN FINAL FE & ÁRBOL ===== */
+.faith{padding:34px 0 90px;text-align:center;position:relative;z-index:2}
+.faith .card{
+  max-width:840px;margin:0 auto;padding:clamp(30px,5vw,54px);border-radius:28px;
+  background:linear-gradient(160deg,rgba(22,56,50,.45),rgba(42,16,78,.72));
+  border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)
+}
+.faith .verse{font:italic 500 clamp(21px,3vw,29px)/1.38 "Playfair Display",serif;margin:12px auto 10px;max-width:26em}
+.faith cite{display:block;font:400 15px "DM Sans",sans-serif;color:var(--oro);font-style:normal;margin-bottom:18px}
+.faith p.note{color:var(--muted);max-width:40em;margin:0 auto 22px}
+.navlinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.navlinks a{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);color:#fff;text-decoration:none;font-size:15px;
+  transition:background .2s,transform .2s
+}
+.navlinks a:hover{background:var(--glass2);transform:translateY(-2px)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 44px;position:relative;z-index:2}
+
+/* ===== MODAL DE SORPRESA ===== */
+#modal{
+  position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:18px;
+  background:rgba(8,3,18,.9);backdrop-filter:blur(8px)
+}
+#modal.on{display:grid}
+#modal .box{
+  position:relative;width:min(100%,640px);max-height:88vh;overflow:auto;
+  border-radius:26px;padding:clamp(24px,5vw,42px);
+  background:linear-gradient(170deg,#251046,#14082a);border:1px solid rgba(255,210,122,.38);
+  box-shadow:0 40px 100px #000;animation:pop .42s cubic-bezier(.25,1.25,.45,1)
+}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+#mclose{
+  position:sticky;top:0;float:right;width:42px;height:42px;min-height:0;padding:0;
+  background:var(--glass2);border:1px solid var(--line);box-shadow:none;font-size:18px;z-index:3
+}
+.m-day{font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin:0 0 6px}
+.m-title{font:600 clamp(24px,4vw,34px)/1.15 "Playfair Display",serif;margin:0 0 18px;padding-right:48px}
+.m-photo{border-radius:18px;overflow:hidden;margin:0 0 18px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.m-photo img{width:100%;max-height:52vh;object-fit:cover}
+.m-paper{
+  background:linear-gradient(180deg,#fffaf3,#f7ecff);color:#2a1240;border-radius:18px;
+  padding:24px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.4)
+}
+.m-paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(124,63,209,.22);border-radius:12px;pointer-events:none}
+.m-paper p{margin:0 0 .9em;font-size:17px}
+.m-paper p:last-child{margin:0}
+.m-paper .sig{font:400 34px "Great Vibes",cursive;color:#d63b7a;text-align:right;margin-top:8px!important}
+.m-faith{
+  padding:24px 22px;border-radius:18px;text-align:center;
+  background:radial-gradient(circle at 50% 0%,rgba(255,210,122,.18),rgba(255,255,255,.04));
+  border:1px solid rgba(255,210,122,.35)
+}
+.m-faith blockquote{margin:0 0 10px;font:italic 500 clamp(20px,3vw,26px)/1.35 "Playfair Display",serif}
+.m-faith cite{display:block;font-style:normal;color:var(--oro);font-size:14px;margin-bottom:14px}
+.m-faith p{margin:0;color:var(--muted)}
+.m-coupon{
+  border-radius:20px;padding:26px 22px;text-align:center;
+  background:linear-gradient(135deg,#3b155e,#1f3c37);border:2px dashed var(--oro);
+  box-shadow:inset 0 0 30px rgba(255,210,122,.12)
+}
+.m-coupon small{display:block;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);font-size:12px;margin-bottom:8px}
+.m-coupon h4{font:400 clamp(34px,6vw,48px)/1 "Great Vibes",cursive;margin:0 0 10px;color:#fff}
+.m-coupon p{margin:0 0 18px;color:var(--muted)}
+.m-coupon .redeemed{color:#9ef0c8;font-weight:600}
+.m-song .ytbox{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin:14px 0 10px;border:1px solid var(--line)}
+.m-song iframe{width:100%;height:100%;border:0}
+.m-song .ytlink{font-size:14px;color:var(--oro);text-decoration:none;display:inline-block;margin-bottom:12px}
+.m-song .ytlink:hover{text-decoration:underline}
+.m-msg{color:var(--muted);font-size:17px;margin:0}
+.m-inter{text-align:center;padding:22px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.m-inter p{font:italic 500 21px/1.4 "Playfair Display",serif;margin:0 0 16px;min-height:3em;display:grid;place-items:center}
+.m-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.m-nav button{min-height:42px;padding:0 18px;font-size:14px;background:var(--glass);border:1px solid var(--line);box-shadow:none}
+.m-nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* modo dueño discreto */
+#ownerbtn{cursor:pointer;user-select:none}
+#ownerform{display:none;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#ownerform.on{display:flex}
+#ownerform input{
+  min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:#fff;font:14px "DM Sans",sans-serif;text-align:center
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill" id="ownerbtn" title="Calendario de Adviento">✨ 1 al 24 de diciembre · Daniela &amp; yo</div>
+    <h1 class="script">Nuestro Adviento</h1>
+    <p class="sub">24 días rumbo a <strong>Nochebuena</strong> con recuerdos, canciones, promesas y la certeza de que Dios camina con nosotros.</p>
+
+    <div class="xcount" aria-live="off">
+      <div><b id="xd">0</b><small>días</small></div>
+      <div><b id="xh">00</b><small>horas</small></div>
+      <div><b id="xm">00</b><small>min</small></div>
+      <div><b id="xs">00</b><small>seg</small></div>
+    </div>
+    <p class="xmsg" id="xmsg">Para celebrar nuestra primera Navidad tras cumplir 2 años y 3 meses 🎄</p>
+
+    <div class="dash">
+      <div class="dash-top">
+        <b id="progTxt">0 / 24 ventanitas abiertas</b>
+        <span id="todayTxt">Cargando fecha…</span>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="filters" role="tablist" aria-label="Filtrar días">
+        <button type="button" class="on" data-f="all">Todos (24)</button>
+        <button type="button" data-f="ready">Disponibles</button>
+        <button type="button" data-f="open">Abiertos</button>
+        <button type="button" data-f="locked">Por abrir</button>
+      </div>
+      <p id="lockmsg" aria-live="polite"></p>
+      <form id="ownerform" autocomplete="off">
+        <input id="ownerpw" type="password" placeholder="Clave de vista previa…" aria-label="Clave de dueño">
+        <button type="submit">Desbloquear todo</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="cal">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="faith">
+  <div class="wrap">
+    <div class="card rv">
+      <span class="pill">✝️ Nuestro centro en esta Navidad</span>
+      <blockquote class="verse">“Y si alguno prevaleciere contra uno, dos le resistirán; y cordón de tres dobleces no se rompe pronto.”</blockquote>
+      <cite>Eclesiastés 4:12 · Tú, yo y Dios</cite>
+      <p class="note">Aunque este año tuvo momentos difíciles, cada día de diciembre me recuerda cuánto nos amamos y cuánto nos bendice Dios. Gracias por ser mi regalo más bonito, mi niña bonita.</p>
+      <div class="navlinks">
+        <a href="../aniversario/">💜 Ver web del Aniversario</a>
+        <a href="../cumpleanos/">🎂 Ver web de Cumpleaños</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Hecho con todo mi amor para Daniela · Diciembre 2026</footer>
+
+<!-- MODAL SORPRESA -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="box">
+    <button id="mclose" type="button" aria-label="Cerrar">✕</button>
+    <p class="m-day" id="mday"></p>
+    <h3 class="m-title" id="mtitle"></h3>
+    <div id="mbody"></div>
+    <div class="m-nav">
+      <button id="mprev" type="button">‹ Día anterior</button>
+      <button id="mnext" type="button">Día siguiente ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OWNER_HASH='a0a6cf2be7c583b8718b835aeaf35d81e2d01cf4a60bc8ed2a655e27e20e4277';
+
+/* ===== NIEVE Y ESTRELLAS DORADAS ===== */
+const sn=$('snow'),sc=sn.getContext('2d');let flakes=[];
+function sizeSnow(){
+  const d=devicePixelRatio||1;
+  sn.width=innerWidth*d;sn.height=innerHeight*d;
+  flakes=Array.from({length:Math.min(110,innerWidth/9)},()=>({
+    x:Math.random()*sn.width,y:Math.random()*sn.height,
+    r:(Math.random()*2.2+.7)*d,vy:(Math.random()*.55+.2)*d,
+    vx:(Math.random()-.5)*.25*d,t:Math.random()*6,gold:Math.random()<.22
+  }));
+}
+function drawSnow(){
+  sc.clearRect(0,0,sn.width,sn.height);
+  for(const f of flakes){
+    f.y+=f.vy;f.t+=.02;f.x+=f.vx+Math.sin(f.t)*.2;
+    if(f.y>sn.height+10){f.y=-10;f.x=Math.random()*sn.width}
+    if(f.x<-10)f.x=sn.width+10;else if(f.x>sn.width+10)f.x=-10;
+    const a=.32+.45*Math.abs(Math.sin(f.t));
+    sc.fillStyle=f.gold?'rgba(255,210,122,'+a+')':'rgba(245,236,255,'+a*.8+')';
+    sc.beginPath();sc.arc(f.x,f.y,f.r,0,7);sc.fill();
+  }
+  if(!RM)requestAnimationFrame(drawSnow);
+}
+sizeSnow();addEventListener('resize',sizeSnow);drawSnow();
+
+/* ===== CONFETI DE CORAZONES Y ESTRELLAS ===== */
+const fx=$('fx'),fc=fx.getContext('2d');let parts=[],raf=0;
+function burst(ox=innerWidth/2,oy=innerHeight/2,n=95){
+  if(RM)return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  const cols=['#ffd27a','#ff5c9a','#c9a7ff','#9ef0c8','#ffffff'];
+  parts=Array.from({length:n},()=>({
+    x:ox,y:oy,vx:(Math.random()-.5)*15,vy:(Math.random()-.85)*14,g:.28,
+    s:11+Math.random()*16,c:cols[Math.random()*5|0],a:Math.random()*6,
+    ch:Math.random()<.55?'♥':'✦'
+  }));
+  cancelAnimationFrame(raf);
+  (function step(){
+    fc.clearRect(0,0,fx.width,fx.height);let alive=0;
+    for(const p of parts){
+      p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.a+=.08;
+      if(p.y<fx.height+60)alive++;
+      fc.save();fc.translate(p.x,p.y);fc.rotate(Math.sin(p.a)*.5);
+      fc.fillStyle=p.c;fc.font=p.s+'px serif';fc.fillText(p.ch,0,0);fc.restore();
+    }
+    if(alive)raf=requestAnimationFrame(step);else fc.clearRect(0,0,fx.width,fx.height);
+  })();
+}
+
+/* ===== LOS 24 DÍAS DEL ADVIENTO ===== */
+const days=[
+  {d:1,ico:'🕯️',kind:'note',title:'Empieza nuestro Adviento',
+   body:['Bienvenida a tu calendario de Adviento, mi amor. Quise prepararte un pequeño regalo para cada día rumbo a Nochebuena.',
+         'Cada ventanita guarda un pedacito de nosotros: nuestras fotos, nuestras canciones, nuestra fe en Dios y todo lo que amo de ti.'],
+   sig:'Con todo mi amor ♥'},
+  {d:2,ico:'🌸',kind:'photo',title:'Tu sonrisa de diciembre',img:'../aniversario/img/selfie_flores.jpg',
+   text:'No importa cómo haya estado mi día: basta ver esa sonrisa tuya para que todo vuelva a tener luz y calma.'},
+  {d:3,ico:'🎶',kind:'song',title:'Mi niña bonita',artist:'Chino & Nacho',yt:'Oe1fRwgGu5E',
+   text:'Porque desde hace más de dos años sigues siendo mi niña bonita y la dueña de mis mejores pensamientos.'},
+  {d:4,ico:'✝️',kind:'faith',title:'Dios va delante de nosotros',
+   verse:'“No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo.”',cite:'Isaías 41:10',
+   text:'En cada prueba y en cada alegría de este año, Dios no nos soltó ni un segundo. Gracias por caminar con fe a mi lado.'},
+  {d:5,ico:'🐾',kind:'photo',title:'Saludos navideños de Kira',img:'../cumpleanos/img/perro1.jpg',
+   text:'Nuestra hija peluda dice: “¡Guau! Feliz diciembre, mamá. Papá dice que te portas muy bien… pero igual dame premio 🦴”.'},
+  {d:6,ico:'🎟️',kind:'coupon',title:'Vale por abrazos infinitos',
+   code:'VALE-ABRAZOS-06',head:'Una tarde entera de abrazos',
+   text:'Canjeable en cualquier momento en que necesites sentir paz, refugio y mucho cariño sin mirar el reloj.'},
+  {d:7,ico:'🚶‍♀️',kind:'photo',title:'Caminar de tu mano',img:'../aniversario/img/calle.jpg',
+   text:'Cualquier calle y cualquier tarde sencilla se vuelven mi plan favorito si vamos caminando juntos.'},
+  {d:8,ico:'🎂',kind:'note',title:'La reina de los 19',
+   body:['El 8 de diciembre celebramos tu vida y tus 19 años. Todavía doy gracias a Dios por el día en que naciste y por cruzar tu camino con el mío.',
+         'Que este nuevo año de vida te regale sonrisas tan grandes como las que tú me das todos los días.'],
+   sig:'Feliz cumple atrasado, reina 👑'},
+  {d:9,ico:'👀',kind:'song',title:'Ojos marrones',artist:'Lasso',yt:'2BabCBQysrU',
+   text:'Porque tus ojos marrones siguen siendo el lugar donde más me gusta perderme cuando te miro de frente.'},
+  {d:10,ico:'🏴‍☠️',kind:'photo',title:'Capitana de mi corazón',img:'../cumpleanos/img/pirata.jpg',
+   text:'Amo cuando te pruebas sombreros sin miedo y me haces reír a carcajadas. Nunca pierdas esa chispa tan tuya.'},
+  {d:11,ico:'🕊️',kind:'faith',title:'El amor nunca deja de ser',
+   verse:'“Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta. El amor nunca deja de ser.”',cite:'1 Corintios 13:7-8',
+   text:'Pasamos momentos difíciles, sí, pero aun en ellos nunca dejó de verse lo mucho que nos amamos y lo real que es lo nuestro.'},
+  {d:12,ico:'💜',kind:'photo',title:'¡2 años y 3 meses!',img:'../aniversario/img/abrazo.jpg',
+   text:'El 12 celebramos 2 años y 3 meses desde aquel 12 de septiembre de 2024. Entre tus brazos siempre estoy en casa.'},
+  {d:13,ico:'🍦',kind:'coupon',title:'Vale por tu antojo favorito',
+   code:'VALE-ANTOJO-13',head:'Tu antojo elegido 100% por ti',
+   text:'Postre, comida o cafecito: tú eliges el lugar y lo que se te antoje hoy, y yo me encargo de consentirte.'},
+  {d:14,ico:'📱',kind:'photo',title:'Las videollamadas hasta tarde',img:'../aniversario/img/llamada_ella.jpg',
+   text:'Cuando no estamos cerca, tu carita en la pantalla me quita todo el cansancio. Nunca me canso de hablar contigo.'},
+  {d:15,ico:'💗',kind:'inter',title:'Botón para cuando me extrañes',
+   prompts:[
+     'Cierra los ojos un segundo: estoy pensando en ti justo ahora y dándole gracias a Dios por tu vida ♥',
+     'Aun en los días pesados, recuerda que eres profundamente amada por Dios y por mí ✨',
+     'Te debo un abrazo gigante de esos que reinician el día entero 🤍',
+     'Si hoy el día estuvo difícil, respira hondo: este equipo de tres (tú, yo y Dios) puede con todo ✝️',
+     'Dato real: sigo igual de enamorado de ti que el primer día… en realidad, mucho más 💜'
+   ]},
+  {d:16,ico:'🎸',kind:'song',title:'Igual que ayer',artist:'Enanitos Verdes',yt:'GiUzAFF2eVU',
+   text:'Pasan los meses y los años, y cada vez que suena esta canción sé que te elijo igual —y más— que ayer.'},
+  {d:17,ico:'🌳',kind:'photo',title:'Mi paz en una banca contigo',img:'../aniversario/img/parque.jpg',
+   text:'No hacen falta lujos para ser felices: un parque, tu cabeza en mi hombro y el mundo en silencio.'},
+  {d:18,ico:'✨',kind:'faith',title:'Grandes cosas ha hecho Dios',
+   verse:'“Grandes cosas ha hecho Jehová con nosotros; estaremos alegres.”',cite:'Salmos 126:3',
+   text:'Amamos a Dios y Él nos ama a nosotros. Mirar todo lo que nos ha sostenido este año me llena el corazón de gratitud.'},
+  {d:19,ico:'❤️',kind:'photo',title:'Radiante de rojo navideño',img:'../aniversario/img/vestido_rojo.jpg',
+   text:'Si ya me dejas sin palabras todo el año, de rojo en diciembre me enamoras el doble, mi niña bonita.'},
+  {d:20,ico:'🌊',kind:'coupon',title:'Vale por un día de playa',
+   code:'VALE-PLAYA-20',head:'Arena, mar y atardecer juntos',
+   text:'Válido para escapar juntos al mar, caminar descalzos en la orilla y tomar mil fotos más como las que tanto amo.'},
+  {d:21,ico:'🎤',kind:'song',title:'Te quiero tanto',artist:'Vilma Palma e Vampiros',yt:'qeFowvTWY00',
+   text:'Para cantarla en voz alta contigo, riéndonos aunque desafinemos en el coro.'},
+  {d:22,ico:'☁️',kind:'photo',title:'Bajo el mismo cielo',img:'../aniversario/img/cielo.jpg',
+   text:'Cielo gris, soleado o estrellado: mientras estés a mi lado, estoy exactamente donde quiero estar.'},
+  {d:23,ico:'🕯️',kind:'note',title:'Víspera de Nochebuena',
+   body:['Mañana es Nochebuena y quiero darte las gracias por todo este 2026 a mi lado: por tu paciencia, por tus risas, por levantarnos juntos cuando costó y por seguir cuidando nuestro amor.',
+         'Prepárate, porque mañana se abre la última ventanita de nuestro Adviento ✨'],
+   sig:'Te amo hasta el cielo ♥'},
+  {d:24,ico:'🎄',kind:'finale',title:'¡Feliz Nochebuena, Daniela!',img:'../aniversario/img/playa1.jpg',
+   body:['Llegamos al Día 24, mi amor. Mi mayor regalo esta Navidad no viene envuelto en papel: eres tú, tu corazón, tu fe y el privilegio de llamarte mi enamorada.',
+         'Que Jesús nazca y reine siempre en nuestras vidas y en nuestra relación. Hoy, mañana y todas las Navidades que vengan, quiero celebrarlas contigo y con Dios en el centro.'],
+   sig:'Feliz Navidad, mi niña bonita · Tuyo siempre ♥'}
+];
+
+/* ===== HORA DEL SERVIDOR (LIMA UTC-5) + ESTADO GUARDADO ===== */
+let off=0,serverReady=false;
+let ownerMode=false;
+try{ownerMode=localStorage.getItem('dani_owner')===OWNER_HASH}catch(e){}
+let opened=new Set(JSON.parse(localStorage.getItem('dani_adviento_open')||'[]'));
+let coupons=new Set(JSON.parse(localStorage.getItem('dani_adviento_coupons')||'[]'));
+let activeFilter='all';
+
+const fallbackTimer=setTimeout(()=>{serverReady=true;render();tickXmas()},1400);
+fetch(location.href,{method:'HEAD',cache:'no-store'})
+  .then(r=>{const d=r.headers.get('date');if(d)off=new Date(d).getTime()-Date.now()})
+  .catch(()=>{})
+  .finally(()=>{clearTimeout(fallbackTimer);serverReady=true;render();tickXmas()});
+
+const now=()=>Date.now()+off;
+const unlockTime=d=>new Date('2026-12-'+String(d).padStart(2,'0')+'T00:00:00-05:00').getTime();
+const isUnlocked=d=>ownerMode||(serverReady&&now()>=unlockTime(d))||(!serverReady&&d<=15&&now()>=unlockTime(d));
+
+/* ===== CUENTA REGRESIVA A NOCHEBUENA ===== */
+const xmas=new Date('2026-12-24T00:00:00-05:00').getTime();
+function tickXmas(){
+  const diff=xmas-now();
+  if(diff<=0){
+    $('xd').textContent='0';$('xh').textContent='00';$('xm').textContent='00';$('xs').textContent='00';
+    $('xmsg').textContent='🎄 ¡Ya llegó Nochebuena! Todas las ventanitas están listas para ti ✨';
+    return;
+  }
+  $('xd').textContent=Math.floor(diff/864e5);
+  $('xh').textContent=String(Math.floor(diff/36e5)%24).padStart(2,'0');
+  $('xm').textContent=String(Math.floor(diff/6e4)%60).padStart(2,'0');
+  $('xs').textContent=String(Math.floor(diff/1e3)%60).padStart(2,'0');
+}
+tickXmas();setInterval(tickXmas,1000);
+
+/* ===== RENDER DE LAS 24 VENTANITAS ===== */
+const grid=$('grid');
+function updateDash(){
+  const n=opened.size;
+  $('progTxt').textContent=n+' / 24 ventanitas abiertas';
+  $('progBar').style.width=(n/24*100)+'%';
+  const limaNow=new Date(now()-5*36e5);
+  const m=limaNow.getUTCMonth()+1,day=limaNow.getUTCDate();
+  if(ownerMode)$('todayTxt').textContent='Modo vista previa activo 🔓';
+  else if(m===12&&day<=24)$('todayTxt').textContent='Hoy es '+day+' de diciembre ✨';
+  else if(m===12&&day>24)$('todayTxt').textContent='¡Feliz Navidad, mi amor! 🎄';
+  else $('todayTxt').textContent='Diciembre de Adviento 💜';
+}
+
+function render(){
+  updateDash();
+  grid.innerHTML=days.map(item=>{
+    const unl=isUnlocked(item.d);
+    const op=opened.has(item.d);
+    const st=op?'open':(unl?'ready':'locked');
+    const hide=activeFilter!=='all'&&activeFilter!==st;
+    const tag=op?'Abierto ✓':(unl?'¡Toca para abrir! ✨':'Se abre el '+item.d+' dic');
+    return '<button type="button" class="door '+st+(item.d===24?' d24':'')+(hide?' hide':'')+'" data-d="'+item.d+'" aria-label="Día '+item.d+': '+(unl?item.title:'bloqueado hasta el '+item.d+' de diciembre')+'">'
+      +'<div class="top"><span class="num">'+item.d+'</span><span class="ico">'+(unl?item.ico:'🔒')+'</span></div>'
+      +'<div><div class="ttl">'+(unl?item.title:'Sorpresa guardada')+'</div><div class="tag">'+tag+'</div></div>'
+      +'</button>';
+  }).join('');
+}
+render();
+
+/* filtros */
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-f]');if(!b)return;
+  activeFilter=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+
+/* clic en ventanita */
+const teasers=[
+  'Todavía no toca, mi amor 🤫',
+  'Paciencia… cada día tiene su propia magia ✨',
+  'Shhh, ese regalito sigue envuelto 🎁',
+  'Espérame a la medianoche de ese día 💜'
+];
+let ti=0;
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.door');if(!card)return;
+  const d=+card.dataset.d;
+  if(!isUnlocked(d)){
+    card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    const diff=unlockTime(d)-now();
+    const dias=Math.max(1,Math.ceil(diff/864e5));
+    $('lockmsg').textContent=teasers[ti++%teasers.length]+' (El Día '+d+' se abre en '+dias+(dias===1?' día':' días')+')';
+    return;
+  }
+  $('lockmsg').textContent='';
+  const firstOpen=!opened.has(d);
+  if(firstOpen){
+    opened.add(d);
+    try{localStorage.setItem('dani_adviento_open',JSON.stringify([...opened]))}catch(_){}
+    const r=card.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,d===24?170:85);
+    render();
+  }
+  openModal(d);
+});
+
+/* ===== MODAL DE SORPRESA ===== */
+let curDay=1,interIdx=0;
+function openModal(d){
+  curDay=d;
+  const item=days.find(x=>x.d===d);
+  $('mday').textContent='Día '+item.d+' de diciembre · '+item.ico;
+  $('mtitle').textContent=item.title;
+  const mb=$('mbody');
+
+  if(item.kind==='photo'){
+    mb.innerHTML='<div class="m-photo"><img src="'+item.img+'" alt="'+item.title+'"></div>'
+      +'<p class="m-msg">'+item.text+'</p>';
+  }else if(item.kind==='note'){
+    mb.innerHTML='<div class="m-paper">'+item.body.map(p=>'<p>'+p+'</p>').join('')
+      +'<p class="sig">'+item.sig+'</p></div>';
+  }else if(item.kind==='faith'){
+    mb.innerHTML='<div class="m-faith"><blockquote>'+item.verse+'</blockquote><cite>'+item.cite+'</cite><p>'+item.text+'</p></div>';
+  }else if(item.kind==='coupon'){
+    const red=coupons.has(item.d);
+    mb.innerHTML='<div class="m-coupon"><small>Vale especial · '+item.code+'</small><h4>'+item.head+'</h4><p>'+item.text+'</p>'
+      +(red?'<p class="redeemed">✓ Ya guardaste este vale — ¡cámbiamelo cuando quieras! ♥</p>':'<button id="claimBtn" type="button">Guardar este vale ♥</button>')+'</div>';
+    const cb=$('claimBtn');
+    if(cb)cb.onclick=ev=>{
+      coupons.add(item.d);
+      try{localStorage.setItem('dani_adviento_coupons',JSON.stringify([...coupons]))}catch(_){}
+      const r=ev.currentTarget.getBoundingClientRect();
+      burst(r.left+r.width/2,r.top,90);
+      openModal(item.d);
+    };
+  }else if(item.kind==='song'){
+    mb.innerHTML='<div class="m-song"><p class="m-msg"><strong>'+item.title+'</strong> — '+item.artist+'</p>'
+      +'<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/'+item.yt+'?rel=0&playsinline=1" title="'+item.title+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+      +'<a class="ytlink" href="https://www.youtube.com/watch?v='+item.yt+'" target="_blank" rel="noopener">Abrir canción en YouTube ↗</a>'
+      +'<p class="m-msg">'+item.text+'</p></div>';
+  }else if(item.kind==='inter'){
+    interIdx=0;
+    mb.innerHTML='<div class="m-inter"><p id="interTxt">'+item.prompts[0]+'</p><button id="interBtn" type="button">Dame otro abracito en palabras ♥</button></div>';
+    $('interBtn').onclick=ev=>{
+      interIdx=(interIdx+1)%item.prompts.length;
+      $('interTxt').textContent=item.prompts[interIdx];
+      const r=ev.currentTarget.getBoundingClientRect();
+      burst(r.left+r.width/2,r.top,50);
+    };
+  }else if(item.kind==='finale'){
+    mb.innerHTML='<div class="m-photo"><img src="'+item.img+'" alt="Daniela y yo en la playa"></div>'
+      +'<div class="m-paper">'+item.body.map(p=>'<p>'+p+'</p>').join('')
+      +'<p class="sig">'+item.sig+'</p></div>';
+    setTimeout(()=>burst(innerWidth/2,innerHeight/2,160),250);
+  }
+
+  $('mprev').disabled=(d<=1||!isUnlocked(d-1));
+  $('mnext').disabled=(d>=24||!isUnlocked(d+1));
+  $('modal').classList.add('on');
+}
+function closeModal(){
+  $('modal').classList.remove('on');
+  $('mbody').innerHTML='';
+}
+$('mclose').onclick=closeModal;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('mprev').onclick=()=>{if(curDay>1&&isUnlocked(curDay-1))openModal(curDay-1)};
+$('mnext').onclick=()=>{if(curDay<24&&isUnlocked(curDay+1))openModal(curDay+1)};
+addEventListener('keydown',e=>{
+  if(!$('modal').classList.contains('on'))return;
+  if(e.key==='Escape')closeModal();
+  else if(e.key==='ArrowLeft'&&!$('mprev').disabled)$('mprev').click();
+  else if(e.key==='ArrowRight'&&!$('mnext').disabled)$('mnext').click();
+});
+
+/* ===== MODO DUEÑO DISCRETO (5 toques en el pill del header) ===== */
+let otaps=0,otm;
+$('ownerbtn').addEventListener('click',()=>{
+  otaps++;clearTimeout(otm);otm=setTimeout(()=>otaps=0,2800);
+  if(otaps>=5){$('ownerform').classList.add('on');$('ownerpw').focus();otaps=0}
+});
+async function sha(t){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+$('ownerform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  let h='';try{h=await sha($('ownerpw').value)}catch(_){}
+  if(h===OWNER_HASH){
+    ownerMode=true;
+    try{localStorage.setItem('dani_owner',OWNER_HASH)}catch(_){}
+    $('ownerform').classList.remove('on');
+    $('lockmsg').textContent='';
+    render();
+  }else{
+    $('lockmsg').textContent='Esa no es la clave…';
+    $('ownerpw').value='';
+  }
+});
+
+/* aparecer al bajar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
