@@ -370,6 +370,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;opaci
   box-shadow:0 8px 20px rgba(196,30,46,.32)
 }
 .sc-ok{margin-top:10px;font-weight:600;font-size:14px;color:#116439}
+.sc-vale{
+  margin:16px 0 0;padding:14px 14px 16px;border-radius:12px;
+  background:linear-gradient(135deg,#fff8e6,#fff1f2);
+  border:1.5px dashed #c41e2e;text-align:center
+}
+.sc-vale small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9b202b;margin-bottom:4px}
+.sc-vale b{display:block;font:600 15.5px/1.35 "Playfair Display",serif;color:#2e1116}
+.sc-vale .sc-btn{margin-top:10px;padding:9px 18px;font-size:13px}
+.sc-vale .sc-ok{margin:8px 0 0;font-size:13px}
 
 /* Bolsillo frontal inferior del sobre + sello dorado con D */
 .env-pocket{
@@ -481,8 +490,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;opaci
       <p>Hemos pasado momentos difíciles este año, pero en ninguno dejó de verse cuánto nos amamos. Los dos amamos a Dios y Él nos ama y nos cuida cada día de este diciembre.</p>
     </div>
     <div class="ecard">
-      <h2>Tus vales de Navidad</h2>
-      <p>Ábrelos en su día y guárdalos para canjearlos conmigo cuando quieras:</p>
+      <h2 id="vales-title">Tus vales descubiertos (0 / 24)</h2>
+      <p>Cada cajita que abras trae un detalle especial sin gastar ni un sol. Aquí aparecerán solo los que ya hayas abierto:</p>
       <div class="coupon-list" id="coupon-list"></div>
     </div>
   </section>
@@ -628,42 +637,55 @@ openDoor.addEventListener('click',enterCalendar);
 const gifts=[
   {d:14,sz:'s21',th:'t-red',ico:'📱',kind:'photo',title:'Las videollamadas hasta tarde',sub:'Aunque estemos lejos',
    img:'../aniversario/img/llamada_ella.jpg',cap:'Mi pantalla favorita',
-   text:'Cuando no podemos vernos, tu sonrisa en la videollamada me quita todo el cansancio del día.'},
+   text:'Cuando no podemos vernos, tu sonrisa en la videollamada me quita todo el cansancio del día.',
+   vale:'Vale por una videollamada sin prisa hasta que te dé sueño'},
   {d:7,sz:'s11',th:'t-cream',ico:'🚶‍♀️',kind:'photo',title:'Caminar contigo',sub:'Nuestro plan perfecto',
    img:'../aniversario/img/calle.jpg',cap:'Por cualquier calle juntos',
-   text:'Cualquier calle sencilla se vuelve mi lugar favorito cuando vamos caminando tomados de la mano.'},
+   text:'Cualquier calle sencilla se vuelve mi lugar favorito cuando vamos caminando tomados de la mano.',
+   vale:'Vale por una caminata lenta tomados de la mano'},
   {d:19,sz:'s12',th:'t-green',ico:'❤️',kind:'photo',title:'Radiante de rojo',sub:'Un diciembre contigo',
    img:'../aniversario/img/vestido_rojo.jpg',cap:'Mi niña bonita de rojo',
-   text:'Si ya me enamoras todo el año, vestida de rojo me dejas completamente sin palabras.'},
+   text:'Si ya me enamoras todo el año, vestida de rojo me dejas completamente sin palabras.',
+   vale:'Vale por 10 besos en la frente y las mejillas sin avisar'},
   {d:11,sz:'s21',th:'t-blue',ico:'🕊️',kind:'faith',title:'El amor nunca deja de ser',sub:'Lo que superamos juntos',
    verse:'“Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta. El amor nunca deja de ser.”',cite:'1 Corintios 13:7-8',
-   text:'Pasamos momentos difíciles, sí, pero en ninguno dejó de verse cuánto nos amamos y lo real que es lo nuestro.'},
+   text:'Pasamos momentos difíciles, sí, pero en ninguno dejó de verse cuánto nos amamos y lo real que es lo nuestro.',
+   vale:'Vale por un abrazo que borre cualquier mal día'},
 
   {d:16,sz:'s11',th:'t-purple',ico:'🎸',kind:'song',title:'Igual que ayer',sub:'Enanitos Verdes',
-   yt:'GiUzAFF2eVU',text:'Pasan los meses y sigo eligiéndote igual —y mucho más— que el primer día.'},
+   yt:'GiUzAFF2eVU',text:'Pasan los meses y sigo eligiéndote igual —y mucho más— que el primer día.',
+   vale:'Vale por un masajito en tus hombros y espalda para quitarte el estrés'},
   {d:3,sz:'s11',th:'t-red',ico:'🎶',kind:'song',title:'Mi niña bonita',sub:'Chino & Nacho',
-   yt:'Oe1fRwgGu5E',text:'La canción que siempre suena en mi cabeza cuando pienso en tu sonrisa.'},
+   yt:'Oe1fRwgGu5E',text:'La canción que siempre suena en mi cabeza cuando pienso en tu sonrisa.',
+   vale:'Vale por cantar juntos nuestra canción a todo pulmón'},
   {d:9,sz:'s12',th:'t-ice',ico:'👀',kind:'song',title:'Ojos marrones',sub:'Lasso',
-   yt:'2BabCBQysrU',text:'Porque tus ojos marrones siguen siendo el lugar más lindo donde perderme.'},
+   yt:'2BabCBQysrU',text:'Porque tus ojos marrones siguen siendo el lugar más lindo donde perderme.',
+   vale:'Vale por mirarte a los ojos y decirte 5 cosas que amo de ti'},
   {d:24,sz:'s22',th:'t-gold',ico:'🎄',kind:'finale',title:'¡Feliz Nochebuena, Daniela!',sub:'El mejor regalo eres tú',
    img:'../aniversario/img/playa1.jpg',cap:'Tú, yo y el mar',
    body:['Llegamos al 24 de diciembre, mi amor. Mi regalo más grande no cabe en una caja: eres tú, tu corazón, tu fe y nuestra historia.',
          'Que Jesús nazca y reine siempre entre nosotros. Hoy y todas las Navidades que vengan, quiero celebrarlas de tu mano con Dios en el centro.'],
-   sig:'Feliz Navidad, mi niña bonita ♥'},
+   sig:'Feliz Navidad, mi niña bonita ♥',
+   vale:'Vale por pasar esta y todas las Navidades que vengan de tu mano'},
 
-  {d:20,sz:'s21',th:'t-caramel',ico:'🌊',kind:'coupon',title:'Válido por un día de playa',sub:'Arena, mar y atardecer',
-   code:'VALE-PLAYA-20',text:'Canjeable por un paseo juntos en la orilla del mar, caminando descalzos y sacando mil fotos más.'},
-  {d:6,sz:'s11',th:'t-pink',ico:'🤍',kind:'coupon',title:'Válido por abrazos infinitos',sub:'Sin mirar el reloj',
-   code:'VALE-ABRAZOS-06',text:'Para cualquier tarde en que necesites paz, refugio y un abrazo gigante de los nuestros.'},
+  {d:20,sz:'s21',th:'t-caramel',ico:'🌅',kind:'coupon',title:'Un atardecer juntos',sub:'Solo tú y yo',
+   text:'No hace falta gastar nada para tener el mejor plan: solo mirar juntos el cielo mientras cae la tarde y conversar de la vida.',
+   vale:'Vale por ver un atardecer juntos caminando de la mano'},
+  {d:6,sz:'s11',th:'t-pink',ico:'🤍',kind:'coupon',title:'Abrazos infinitos',sub:'Sin mirar el reloj',
+   text:'Para cualquier tarde en que necesites paz, refugio y un abrazo gigante de los nuestros.',
+   vale:'Vale por una tarde entera de abrazos sin mirar el reloj'},
 
   {d:4,sz:'s11',th:'t-green',ico:'✝️',kind:'faith',title:'Dios con nosotros',sub:'Nuestra fuerza cada día',
    verse:'“No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo.”',cite:'Isaías 41:10',
-   text:'Los dos amamos a Dios, y Él nos ama. Gracias por caminar con fe junto a mí en lo bueno y en lo difícil.'},
+   text:'Los dos amamos a Dios, y Él nos ama. Gracias por caminar con fe junto a mí en lo bueno y en lo difícil.',
+   vale:'Vale por orar juntos tomados de la mano por nuestros sueños'},
   {d:21,sz:'s11',th:'t-ice',ico:'🎤',kind:'song',title:'Te quiero tanto',sub:'Vilma Palma e Vampiros',
-   yt:'qeFowvTWY00',text:'Para cantarla a todo pulmón contigo, riéndonos aunque desafinemos.'},
+   yt:'qeFowvTWY00',text:'Para cantarla a todo pulmón contigo, riéndonos aunque desafinemos.',
+   vale:'Vale por un baile lento juntos (aunque sea en silencio o en la sala)'},
   {d:18,sz:'s11',th:'t-plum',ico:'✨',kind:'faith',title:'Alegres en el Señor',sub:'Gratitud por este 2026',
    verse:'“Grandes cosas ha hecho Jehová con nosotros; estaremos alegres.”',cite:'Salmos 126:3',
-   text:'Mirar todo lo que Dios ha sostenido entre nosotros este año me llena el alma de paz.'},
+   text:'Mirar todo lo que Dios ha sostenido entre nosotros este año me llena el alma de paz.',
+   vale:'Vale por agradecer juntos a Dios por todo lo vivido este año'},
   {d:15,sz:'s11',th:'t-choco',ico:'💗',kind:'inter',title:'Botón para cuando me extrañes',sub:'Ábrelo cuando quieras',
    prompts:[
      'Estoy pensando en ti justo ahora y agradeciendo a Dios por tenerte en mi vida ♥',
@@ -671,41 +693,52 @@ const gifts=[
      'Te debo un abrazo largo de esos que reinician el día entero 🤍',
      'Somos tres: tú, yo y Dios sosteniéndonos en cada paso ✝️',
      'Sigo igual de enamorado de ti que cuando nos conocimos… bueno, más 💜'
-   ]},
+   ],
+   vale:'Vale por un mensaje largo diciéndote por qué te elijo todos los días'},
   {d:8,sz:'s11',th:'t-berry',ico:'🎂',kind:'note',title:'La reina de los 19',sub:'Tu cumpleaños en diciembre',
    body:['El 8 de diciembre celebramos tus 19 años. Doy gracias a Dios por el día en que naciste y por cruzar tu camino con el mío.',
          'Que este nuevo año te traiga sueños cumplidos y mil sonrisas a mi lado.'],
-   sig:'Feliz cumple atrasado, reina 👑'},
+   sig:'Feliz cumple atrasado, reina 👑',
+   vale:'Vale por consentirte todo el día como la reina que eres'},
   {d:1,sz:'s11',th:'t-green',ico:'🕯️',kind:'note',title:'Empieza nuestro Adviento',sub:'Empezamos bonito',
    body:['Bienvenida a tu calendario de Adviento, mi amor. Preparé 24 sorpresas con fotos, música, vales y cartas para ti.',
          'Cada cajita es una forma pequeña de decirte cuánto te amo rumbo a Navidad.'],
-   sig:'Para Daniela, con todo mi amor ♥'},
+   sig:'Para Daniela, con todo mi amor ♥',
+   vale:'Vale por un abrazo largo de bienvenida apenas nos veamos'},
 
   {d:12,sz:'s21',th:'t-purple',ico:'💜',kind:'photo',title:'¡2 años y 3 meses!',sub:'12 · 09 · 2024 — 12 · 12 · 2026',
    img:'../aniversario/img/abrazo.jpg',cap:'Mi lugar seguro',
-   text:'Celebramos 2 años y 3 meses el 12 de diciembre. Entre tus brazos siempre encuentro mi hogar.'},
+   text:'Celebramos 2 años y 3 meses el 12 de diciembre. Entre tus brazos siempre encuentro mi hogar.',
+   vale:'Vale por recordar juntos cómo empezó nuestro 12 de septiembre'},
   {d:17,sz:'s12',th:'t-red',ico:'🌳',kind:'photo',title:'Mi paz en el parque',sub:'Una tarde contigo',
    img:'../aniversario/img/parque.jpg',cap:'Basta una banca contigo',
-   text:'No hacen falta grandes lujos: una banca en el parque, tu cabeza en mi hombro y el tiempo se detiene.'},
+   text:'No hacen falta grandes lujos: una banca en el parque, tu cabeza en mi hombro y el tiempo se detiene.',
+   vale:'Vale por sentarnos en una banca contigo recostada en mi hombro'},
   {d:5,sz:'s11',th:'t-cream',ico:'🐾',kind:'photo',title:'Saludos de Kira',sub:'Tu hija peluda',
    img:'../cumpleanos/img/perro1.jpg',cap:'¡Feliz diciembre, mamá!',
-   text:'Kira dice: “¡Guau! Mamá es la mejor del mundo… y papá dice que hoy me toca premio extra 🦴”.'},
+   text:'Kira dice: “¡Guau! Mamá es la mejor del mundo… y papá dice que hoy me toca premio extra 🦴”.',
+   vale:'Vale por una tarde de juegos y mimos con Kira'},
   {d:2,sz:'s21',th:'t-blue',ico:'🌸',kind:'photo',title:'Tu sonrisa de diciembre',sub:'Lo que más amo ver',
    img:'../aniversario/img/selfie_flores.jpg',cap:'Esa sonrisa que me salva',
-   text:'No importa cuán pesado sea el día: una sonrisa tuya lo vuelve a iluminar todo.'},
+   text:'No importa cuán pesado sea el día: una sonrisa tuya lo vuelve a iluminar todo.',
+   vale:'Vale por escuchar todo lo que quieras contarme con toda mi atención'},
 
   {d:10,sz:'s11',th:'t-caramel',ico:'🏴‍☠️',kind:'photo',title:'Capitana de mi corazón',sub:'Tus ocurrencias que amo',
    img:'../cumpleanos/img/pirata.jpg',cap:'Siempre haciéndome reír',
-   text:'Amo cuando te pruebas cualquier sombrero de la tienda sin miedo y me haces reír a carcajadas.'},
-  {d:13,sz:'s11',th:'t-pink',ico:'🍦',kind:'coupon',title:'Válido por un postre',sub:'Tu antojo favorito',
-   code:'VALE-ANTOJO-13',text:'Postre, helado o cafecito: tú eliges exactamente lo que quieras hoy y yo te consiento.'},
+   text:'Amo cuando te pruebas cualquier sombrero de la tienda sin miedo y me haces reír a carcajadas.',
+   vale:'Vale por hacer caras chistosas hasta sacarte una carcajada'},
+  {d:13,sz:'s11',th:'t-pink',ico:'🎬',kind:'coupon',title:'Noche de peli abrazados',sub:'Plan en casita',
+   text:'Tú eliges la película, yo pongo los abrazos, la compañía y toda mi atención para pasar una noche linda juntos.',
+   vale:'Vale por ver juntos una película abrazados (tú eliges cuál)'},
   {d:22,sz:'s11',th:'t-plum',ico:'☁️',kind:'photo',title:'Bajo el mismo cielo',sub:'Siempre en el camino',
    img:'../aniversario/img/cielo.jpg',cap:'Donde estés tú',
-   text:'Cielo gris o soleado, contigo cualquier camino se siente en casa.'},
+   text:'Cielo gris o soleado, contigo cualquier camino se siente en casa.',
+   vale:'Vale por una sesión de fotos espontáneas de los dos'},
   {d:23,sz:'s21',th:'t-red',ico:'🕯️',kind:'note',title:'Víspera de Nochebuena',sub:'Solo falta un día',
    body:['Mañana es Nochebuena y quiero agradecerte por este 2026 tan nuestro: por tu cariño, por levantarnos juntos cuando costó y por nunca soltar mi mano.',
          'Mañana se abre la gran caja dorada del Día 24 ✨'],
-   sig:'Tuyo siempre ♥'}
+   sig:'Tuyo siempre ♥',
+   vale:'Vale por una carta escrita a mano solo para ti'}
 ];
 
 /* ===== HORA DEL SERVIDOR (LIMA UTC-5) Y PERSISTENCIA ===== */
@@ -723,7 +756,7 @@ fetch(location.href,{method:'HEAD',cache:'no-store'})
 
 const now=()=>Date.now()+off;
 const unlockAt=d=>new Date('2026-12-'+String(d).padStart(2,'0')+'T00:00:00-05:00').getTime();
-const isUnlocked=d=>ownerMode||(serverReady&&now()>=unlockAt(d))||(!serverReady&&d<=15&&now()>=unlockAt(d));
+const isUnlocked=d=>ownerMode||(serverReady&&now()>=unlockAt(d));
 
 /* countdown Nochebuena */
 const xmas=new Date('2026-12-24T00:00:00-05:00').getTime();
@@ -748,11 +781,14 @@ function updateMeta(){
   else if(m===12&&dy>24)$('today-lbl').textContent='¡Feliz Navidad!';
   else $('today-lbl').textContent='Diciembre 2026';
 
-  const cs=gifts.filter(g=>g.kind==='coupon').sort((a,b)=>a.d-b.d);
-  $('coupon-list').innerHTML=cs.map(c=>{
-    const got=coupons.has(c.d);
-    return '<div class="c-row"><b>Día '+c.d+' · '+c.title+'</b><span>'+(got?'Guardado ✓':(isUnlocked(c.d)?'Disponible':'Día '+c.d))+'</span></div>';
-  }).join('');
+  const unlockedOpened=gifts.filter(g=>opened.has(g.d)&&isUnlocked(g.d)).sort((a,b)=>a.d-b.d);
+  $('vales-title').textContent='Tus vales descubiertos ('+unlockedOpened.length+' / 24)';
+  $('coupon-list').innerHTML=unlockedOpened.length
+    ?unlockedOpened.map(c=>{
+      const got=coupons.has(c.d);
+      return '<div class="c-row"><b>Día '+c.d+' · '+c.vale+'</b><span>'+(got?'Guardado ✓':'Desbloqueado ✨')+'</span></div>';
+    }).join('')
+    :'<div class="c-row"><b>Todavía es secreto 🎁</b><span>Abre tus cajitas para descubrir tus 24 vales</span></div>';
 }
 
 function render(){
@@ -822,19 +858,7 @@ function openModal(d){
     box.innerHTML='<div class="sc-verse"><blockquote>'+g.verse+'</blockquote><cite>'+g.cite+'</cite></div>'
       +'<div class="sc-body"><p>'+g.text+'</p></div>';
   }else if(g.kind==='coupon'){
-    const got=coupons.has(g.d);
-    box.innerHTML='<div class="sc-body"><p>'+g.text+'</p>'
-      +(got?'<p class="sc-ok">✓ Vale guardado ('+g.code+') — ¡cámbiamelo cuando quieras! ♥</p>'
-           :'<button class="sc-btn" id="claim-btn" type="button">Guardar este vale ♥</button>')+'</div>';
-    const cb=$('claim-btn');
-    if(cb)cb.onclick=ev=>{
-      coupons.add(g.d);
-      try{localStorage.setItem('dani_adviento_coupons',JSON.stringify([...coupons]))}catch(_){}
-      const r=ev.currentTarget.getBoundingClientRect();
-      burst(r.left+r.width/2,r.top,95);
-      updateMeta();
-      openModal(g.d);
-    };
+    box.innerHTML='<div class="sc-body"><p>'+g.text+'</p></div>';
   }else if(g.kind==='song'){
     box.innerHTML='<div class="sc-yt"><iframe src="https://www.youtube-nocookie.com/embed/'+g.yt+'?rel=0&playsinline=1" title="'+g.title+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
       +'<div class="sc-body"><a class="sc-ytlink" href="https://www.youtube.com/watch?v='+g.yt+'" target="_blank" rel="noopener">Abrir canción en YouTube ↗</a><p>'+g.text+'</p></div>';
@@ -854,6 +878,24 @@ function openModal(d){
       +'<p class="sc-sig">'+g.sig+'</p></div>';
     setTimeout(()=>burst(innerWidth/2,innerHeight/2,160),280);
   }
+
+  /* Vale del día en TODAS las 24 cajas */
+  const got=coupons.has(g.d);
+  const vBox=document.createElement('div');
+  vBox.className='sc-vale';
+  vBox.innerHTML='<small>🎟️ Vale del Día '+g.d+'</small><b>'+g.vale+'</b>'
+    +(got?'<p class="sc-ok">✓ Guardado en tus vales — ¡cámbiamelo cuando quieras! ♥</p>'
+         :'<button class="sc-btn" id="claim-btn" type="button">Guardar este vale ♥</button>');
+  box.appendChild(vBox);
+  const cb=$('claim-btn');
+  if(cb)cb.onclick=ev=>{
+    coupons.add(g.d);
+    try{localStorage.setItem('dani_adviento_coupons',JSON.stringify([...coupons]))}catch(_){}
+    const r=ev.currentTarget.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top,95);
+    updateMeta();
+    openModal(g.d);
+  };
 
   $('m-prev').disabled=(d<=1||!isUnlocked(d-1));
   $('m-next').disabled=(d>=24||!isUnlocked(d+1));
